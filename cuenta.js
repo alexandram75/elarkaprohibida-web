@@ -102,7 +102,7 @@
         `;
     }
 
-    // Lotería Prohibida de Navidad: los décimos del jugador (van por Discord).
+    // Lotería Prohibida (de Navidad o del Niño): los décimos del jugador (van por Discord).
     // null: no hay lotería ahora mismo, no se muestra nada.
     function loteriaCard(l) {
         if (!l) return '';
@@ -117,7 +117,7 @@
             : '<p class="cuenta-muted">Todavía no tienes décimos. Cómpralos en Discord con <code>!loteria</code>.</p>';
         return `
             <div class="box cuenta-loteria">
-                <h2>🎄 Lotería Prohibida de Navidad</h2>
+                <h2>${esc(l.emoji || '🎟️')} ${esc(l.nombre || 'Lotería Prohibida')}</h2>
                 <p>${sorteando ? '🎱 ¡El sorteo está en marcha en Discord!' : `Sorteo el ${esc(l.fecha)} · décimo a ${numero(l.precio)} Arkoins`}</p>
                 ${body}
             </div>

@@ -89,3 +89,52 @@
     .desafio { grid-template-columns: 1fr; }
     .desafio-img { min-height: 0; max-height: 300px; border-right: 0; border-bottom: 1px solid rgba(255, 217, 138, 0.3); }
 }
+
+/* Top tribus and Top jugadores, on both sides of the calendar on wide screens;
+   below the text and the calendar on the rest */
+.hero-top { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 18px 16px 14px; text-shadow: none; background: rgba(3, 12, 9, 0.78); order: 5; }
+.hero-top[hidden] { display: none; }
+.top-cabecera { text-align: center; margin-bottom: 12px; }
+.top-cabecera .mono { display: block; font-size: 10px; }
+.top-cabecera b { font-family: var(--head-font); font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.top-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.top-lista li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 0 10px 0 6px; font-size: 15px; background: rgba(0, 255, 153, 0.03); border: 1px solid rgba(0, 255, 153, 0.07); }
+.top-lista li > i { width: 26px; height: 26px; display: grid; place-items: center; font-style: normal; font-family: var(--head-font); font-weight: 700; font-size: 14px; color: var(--muted); border: 1px solid var(--line); }
+.top-lista li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e2efe9; }
+.top-lista li > em { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--green); display: flex; gap: 4px; }
+.top-lista .p1 { border-color: rgba(255, 217, 138, 0.45); background: rgba(255, 217, 138, 0.08); }
+.top-lista .p1 > i { color: #1b1300; background: #ffd98a; border-color: #ffd98a; }
+.top-lista .p2 > i { color: #11161a; background: #c9d3da; border-color: #c9d3da; }
+.top-lista .p3 > i { color: #1c0f04; background: #d6935a; border-color: #d6935a; }
+.top-lista u { text-decoration: none; min-width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #1b1300; }
+.top-lista u.oro { background: #ffd98a; }
+.top-lista u.plata { background: #c9d3da; }
+.top-lista u.bronce { background: #d6935a; }
+.top-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px; }
+.top-pestanas button { padding: 7px 4px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); background: none; border: 1px solid var(--line); cursor: pointer; }
+.top-pestanas button:hover { border-color: var(--line-strong); color: var(--text); }
+.top-pestanas button[aria-pressed="true"] { color: #04140d; background: var(--green); border-color: var(--green); font-weight: 700; }
+.top-nada { margin: 18px 6px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.top-pie { margin: 10px 0 0; text-align: center; font-size: 11px; color: var(--muted); }
+@media (min-width: 1101px) and (max-width: 1849px) {
+    .hero-top { grid-row: 2; }
+    .top-tribus { grid-column: 1; }
+    .top-jugadores { grid-column: 2 / -1; }
+}
+@media (max-width: 1100px) { .hero-top { max-width: 420px; justify-self: center; } }
+@media (min-width: 1850px) {
+    .hero.con-cal { grid-template-columns: minmax(0, 1fr) 270px 420px 270px auto; gap: 28px; }
+    .hero.con-cal .hero-top { order: 0; min-height: 400px; display: flex; flex-direction: column; }
+    .hero.con-cal .hero-top[hidden] { display: none; }
+    .hero-top .top-pie, .hero-top .cal-todo { margin-top: auto; padding-top: 10px; }
+    .hero-cal { width: 420px; }
+    .hero.con-cal .hud { zoom: 0.7; }
+}
+@media (min-width: 2250px) {
+    .hero.con-cal { grid-template-columns: minmax(0, 1fr) 350px 520px 350px auto; gap: 36px; }
+    .hero-cal { width: 520px; }
+    .hero.con-cal .hud { zoom: 0.85; }
+    .hero.con-cal .hero-top { min-height: 450px; }
+    .top-lista li { min-height: 50px; font-size: 17px; }
+    .top-cabecera b { font-size: 26px; }
+}
