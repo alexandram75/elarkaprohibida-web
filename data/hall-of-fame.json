@@ -2,6 +2,85 @@
     "intro": "Aquí reconocemos a los jugadores que se destacaron en nuestros eventos especiales. ¡Gracias por hacer de ARKA PROHIBIDA una comunidad increíble!",
     "events": [
         {
+            "title": "🏯 El Ark-itecto Prohibido",
+            "date": "2026-06-27",
+            "image": "images/ark-itecto-prohibido-2026.jpg",
+            "description": "Primer concurso de construcción del servidor: una base por tribu, lo más original posible y sin pasar del límite de estructuras. La base ganadora destacó por su laboriosa construcción y su detalle, con 1.913 estructuras.",
+            "winners": [
+                { "position": "gold", "player": "MORE", "prize": "Tribu NOITE MEIGA · dino de nivel 450 a elegir + 25.000 puntos" }
+            ],
+            "participants": [
+                "MORE"
+            ]
+        },
+        {
+            "title": "🪨 El Bruto Prohibido",
+            "date": "2026-07-21",
+            "image": "images/bruto-prohibido-2026.jpg",
+            "description": "A ver quién traía más Gólems de Roca tameados. Contaba la suma de cada tribu, y Señores de Guerra se llevó el desafío con 76. BaldGamer91 presentó 64 en solitario y se ganó un segundo premio.",
+            "winners": [
+                { "position": "gold", "player": "serranito282", "prize": "38 gólems (76 con Señores de Guerra)" },
+                { "position": "silver", "player": "BaldGamer91", "prize": "64 gólems en solitario" }
+            ],
+            "participants": [
+                "serranito282", "BaldGamer91", "♡ Kyrtash ♡"
+            ]
+        },
+        {
+            "title": "🦖 La Manada Prohibida",
+            "date": "2026-07-26",
+            "image": "images/manada-prohibida-2026.jpg",
+            "description": "Batalla en el Coliseo de Ragnarok: las manadas de Carnotauros, Megalosaurios y Allosaurios de cada jugador contra un Black Giganotosaurio de nivel 600. Todos los participantes se llevaron 5.000 puntos y un Giganotosaurio de nivel 300.",
+            "winners": [],
+            "participants": [
+                "BaldGamer91", "Jesús🇪🇸", "cacharro94", "Josete", "parterrajas/fairy tail",
+                "yopulgarcito", "Rafael /C", "🦖TEJON_SNIPER", "♡ Kyrtash ♡", "Arastur", "Topo-eguna",
+                "MORE", "Velikanon", "JackÜ"
+            ]
+        },
+        {
+            "title": "🦕 El Fuerte Prohibido",
+            "date": "2026-08-13",
+            "image": "images/fuerte-prohibido-2026.jpg",
+            "description": "Desafío de tameo: quien domara el Paraceratherium con más Vida y Peso combinados se llevaba la gloria, con premio extra por entregar artefactos de El Fuerte.",
+            "winners": [
+                { "position": "gold", "player": "🦖TEJON_SNIPER", "prize": "95 pts (Vida 48 + Peso 47)" },
+                { "position": "silver", "player": "Carcarujo1.0", "prize": "91 pts (Vida 42 + Peso 49)" }
+            ],
+            "participants": [
+                "🦖TEJON_SNIPER", "Carcarujo1.0"
+            ]
+        },
+        {
+            "title": "🗿 La Astucia Prohibida",
+            "date": "2026-08-25",
+            "image": "images/astucia-prohibida-2026.jpg",
+            "description": "El staff escondió 100 artefactos de La Astucia por The Center y Valguero, con premios según lo difícil que fuera encontrarlos y un máximo de 10 por tribu.",
+            "winners": [
+                { "position": "gold", "player": "MORE", "prize": "Primera en encontrar 10 artefactos" }
+            ],
+            "participants": [
+                "MORE", "Topo-eguna", "Winiko26", "Boromola", "PABLOKO", "Lowkick_4K", "serranito282",
+                "Rafael /C", "Jesús🇪🇸", "Sercu", "yallitoyt", "♡ Kyrtash ♡", "Arastur", "JackÜ",
+                "𝕬𝖇𝖗𝖆𝖍𝖆𝖒97𝖘𝖙", "parterrajas/fairy tail"
+            ]
+        },
+        {
+            "title": "🏁 El Engaño Prohibido",
+            "date": "2026-08-30",
+            "image": "images/engano-prohibido-2026.jpg",
+            "description": "La primera carrera del servidor: Cryptoclidus de nivel 250, un circuito submarino en The Center y rondas eliminatorias hasta la gran final. Saltar en la meta daba premio extra.",
+            "winners": [
+                { "position": "gold", "player": "𝕬𝖇𝖗𝖆𝖍𝖆𝖒97𝖘𝖙", "prize": "Ganador de la gran final, con bonus" },
+                { "position": "silver", "player": "♡ Kyrtash ♡", "prize": "Finalista" },
+                { "position": "bronze", "player": "Mambru", "prize": "Semifinalista" }
+            ],
+            "participants": [
+                "𝕬𝖇𝖗𝖆𝖍𝖆𝖒97𝖘𝖙", "♡ Kyrtash ♡", "Mambru", "🦖TEJON_SNIPER", "Boromola", "MORE",
+                "The king1989", "Topo-eguna", "☠️dmx☠️", "yallitoyt"
+            ]
+        },
+        {
             "title": "🐗 El Boaratos Prohibido",
             "date": "2026-09-07",
             "image": "images/boaratos-prohibido-2026.png",
@@ -59,6 +138,22 @@
             "participants": [
                 "*Maga*", "Mambru", "KHAN", "Winiko26", "Boromola", "Sercu",
                 "BEEF ( NOMADA )", "Rafael /C", "💀 ŞĆØŘPIØŇŞ 1837"
+            ]
+        },
+        {
+            "title": "🐦 El Ichthyornis Prohibido",
+            "date": "2026-11-25",
+            "image": "images/ichthyornis-prohibido-2026.jpg",
+            "description": "Se buscaba al ladrón más completo: quien domara el Ichthyornis con más Vida, Energía, Daño y Comida se llevaba la gloria. Winiko26 y Rafael /C consiguieron además el bonus por presentar 20 o más.",
+            "winners": [
+                { "position": "gold", "player": "*Maga*", "prize": "162 pts · 8.000 puntos de donación" },
+                { "position": "silver", "player": "McNolo", "prize": "160 pts" },
+                { "position": "bronze", "player": "Sercu", "prize": "159 pts" },
+                { "position": "bronze", "player": "Joseselma", "prize": "159 pts" }
+            ],
+            "participants": [
+                "*Maga*", "McNolo", "Sercu", "Joseselma", "Winiko26", "Rafael /C", "cacharro94",
+                "Victor", "Boromola", "llimonero", "KHAN", "Hater", "Jou-_-"
             ]
         },
         {

@@ -1,0 +1,57 @@
+/* New Year decorations (anonuevo.js adds them from 26 Dec to 6 Jan). */
+.anonuevo header.topbar { position: sticky; }
+.an-luces { position: absolute; left: 0; right: 0; bottom: -10px; height: 18px; display: flex; justify-content: space-around; pointer-events: none; z-index: 5; }
+.an-luces::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #4a3d1c; }
+.an-luces i { width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--c); animation: an-brillo 2.4s ease-in-out infinite; }
+.an-luces i:nth-child(4n+1) { width: 11px; height: 11px; margin-top: 3px; border-radius: 0; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 81% 97%, 50% 75%, 19% 97%, 30% 60%, 0 38%, 38% 36%); }
+@keyframes an-brillo { 0%, 100% { opacity: 1; box-shadow: 0 0 12px 2px var(--c); } 50% { opacity: 0.4; box-shadow: none; } }
+.discord-float .an-luces { top: -6px; bottom: auto; }
+
+.an-copas { height: 0.95em; width: auto; vertical-align: -0.08em; filter: drop-shadow(0 0 6px rgba(255, 217, 138, 0.55)); }
+.an-copas.izq { margin-right: 0.35em; }
+.an-copas.der { margin-left: 0.35em; transform: scaleX(-1); }
+.an-tag { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 7px 14px; border: 1px solid rgba(255, 217, 138, 0.55); background: rgba(48, 34, 6, 0.65); font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.an-tag .an-copas { height: 1.4em; margin: 0; }
+
+/* confetti */
+.an-confeti { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+.an-confeti i { position: absolute; top: -14px; width: var(--t); height: calc(var(--t) * 0.55); background: var(--c); opacity: 0.75; animation: an-caer var(--d) linear var(--r) infinite; }
+@keyframes an-caer {
+    0% { transform: translate3d(0, -14px, 0) rotate3d(1, 0.6, 0.3, 0deg); }
+    50% { transform: translate3d(var(--x), 50vh, 0) rotate3d(1, 0.6, 0.3, 540deg); }
+    100% { transform: translate3d(0, 103vh, 0) rotate3d(1, 0.6, 0.3, 1080deg); }
+}
+
+/* countdown on the home page */
+.an-cuenta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; margin: 0 var(--pad) 22px; padding: 18px 30px; border-color: rgba(255, 217, 138, 0.5); background: linear-gradient(100deg, rgba(48, 34, 6, 0.88), rgba(5, 16, 12, 0.88) 60%); }
+.an-cuenta .mono { font-size: 12px; letter-spacing: 2px; color: var(--green); }
+.an-cuenta h2 { margin: 4px 0 0; font-family: var(--head-font); font-size: 32px; line-height: 1.15; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 22px rgba(255, 217, 138, 0.35); }
+.an-cuenta p { margin: 4px 0 0; }
+.an-reloj { display: flex; gap: 12px; }
+.an-reloj div { min-width: 78px; padding: 8px 6px; text-align: center; border: 1px solid rgba(255, 217, 138, 0.4); background: rgba(3, 9, 7, 0.75); }
+.an-reloj b { display: block; font-family: var(--head-font); font-size: 36px; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+.an-reloj small { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+
+/* last ten seconds and the fireworks */
+.an-fiesta { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(circle at 50% 60%, rgba(16, 22, 48, 0.9), rgba(2, 5, 12, 0.96)); animation: an-entra 0.5s; }
+.an-fiesta canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.an-fiesta .txt { position: relative; padding: 20px; text-align: center; text-shadow: 0 2px 14px #000; }
+.an-fiesta .txt p { margin: 14px 0 24px; font-size: 20px; }
+.an-fiesta h2 { margin: 0; font-family: var(--head-font); font-size: clamp(34px, 7vw, 92px); line-height: 1.05; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 40px rgba(255, 217, 138, 0.6), 0 3px 10px #000; }
+.an-fiesta h2 b { display: block; font-size: 1.9em; color: var(--green); text-shadow: 0 0 46px rgba(0, 255, 153, 0.7), 0 3px 10px #000; }
+.an-numero { font-family: var(--head-font); font-size: min(60vw, 60vh); font-weight: 700; line-height: 1; color: var(--gold); text-shadow: 0 0 80px rgba(255, 217, 138, 0.6); animation: an-late 1s ease-out; }
+@keyframes an-entra { from { opacity: 0; } }
+@keyframes an-late { from { transform: scale(1.35); opacity: 0.2; } }
+
+@media (max-width: 700px) {
+    .an-tag { margin: 8px 0 0; }
+    .an-cuenta { padding: 16px; justify-content: center; text-align: center; }
+    .an-cuenta h2 { font-size: 26px; }
+    .an-reloj { gap: 8px; }
+    .an-reloj div { min-width: 64px; }
+    .an-reloj b { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .an-confeti { display: none; }
+    .an-luces i, .an-fiesta, .an-numero { animation: none; }
+}

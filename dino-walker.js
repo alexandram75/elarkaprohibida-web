@@ -25,7 +25,8 @@
         ['.....##..##', '.....#...##', '.....#', '.....##'],
         ['.....##..##', '.....##...#', '..........#', '..........##']
     ];
-    // Santa hat from 1 December to 6 January (same dates as navidad.js); R = red, W = white
+    // Santa hat from 1 to 25 December and a party hat until 6 January (same dates as
+    // navidad.js and anonuevo.js); R = red, W = white, G = gold, V = green
     const SANTA = [
         '...........RRRRR',
         '.........RRRRRRRR',
@@ -34,9 +35,17 @@
         '...........WWWWWWWWWW',
         '...........WWWWWWWWWW'
     ];
-    const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
-    const HAT = (mes === 11 || (mes === 0 && dia <= 6)) ? SANTA : [];
-    const COLOR = { R: '#e8262d', W: '#ffffff' };
+    const FIESTA = [
+        '...............W',
+        '..............WWW',
+        '..............GGG',
+        '.............VVVV',
+        '.............GGGGG',
+        '............VVVVVVV'
+    ];
+    const hoy = new Date(Date.now() + 3600000), mes = hoy.getUTCMonth(), dia = hoy.getUTCDate();
+    const HAT = (mes === 11 && dia >= 26) || (mes === 0 && dia <= 6) ? FIESTA : mes === 11 ? SANTA : [];
+    const COLOR = { R: '#e8262d', W: '#ffffff', G: '#ffd23f', V: '#00c978' };
 
     const PX = 3;
     const COLS = 22;

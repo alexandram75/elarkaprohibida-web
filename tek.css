@@ -888,7 +888,7 @@ input:focus { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 
 .dino-walker { z-index: 30; }
 
 /* =====================================================================
-   CHRISTMAS (navidad.js adds .navidad to <html> from 1 Dec to 6 Jan)
+   CHRISTMAS (navidad.js adds .navidad to <html> from 1 Dec to 25 Dec)
    ===================================================================== */
 .navidad header.topbar { position: sticky; }
 .navidad header.topbar .navidad-luces { bottom: -10px; }

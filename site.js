@@ -7,11 +7,13 @@
     avisar({ p: location.pathname, r: document.referrer });
     setInterval(() => { if (document.visibilityState === 'visible') avisar({ t: 'ping' }); }, 60000);
 
-    // Christmas decorations from 1 December to 6 January (navidad.js)
-    const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
-    if (mes === 11 || (mes === 0 && dia <= 6)) {
+    // Decorations by date in Spain (UTC+1 in winter): Christmas from 1 to 25 December
+    // (navidad.js), New Year from 26 December to 6 January (anonuevo.js; ?anonuevo=20 tries it)
+    const hoy = new Date(Date.now() + 3600000), mes = hoy.getUTCMonth(), dia = hoy.getUTCDate();
+    const anonuevo = (mes === 11 && dia >= 26) || (mes === 0 && dia <= 6) || /[?&]anonuevo\b/.test(location.search);
+    if (anonuevo || mes === 11) {
         const s = document.createElement('script');
-        s.src = 'navidad.js?v=2';
+        s.src = anonuevo ? 'anonuevo.js?v=1' : 'navidad.js?v=2';
         document.head.appendChild(s);
     }
 

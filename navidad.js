@@ -1,4 +1,5 @@
-// Christmas decorations, loaded by site.js on every page from 1 December to 6 January.
+// Christmas decorations, loaded by site.js on every page from 1 to 25 December
+// (anonuevo.js takes over until 6 January).
 // Lights along the top bar, a tree on each side of the page title, a Feliz Navidad tag on
 // the home page and light snow.
 // Outside those dates nothing is loaded: no need to remove anything after the holidays.
