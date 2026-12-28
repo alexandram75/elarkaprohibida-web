@@ -124,6 +124,38 @@
         `;
     }
 
+    // Desafíos terminados en los que participó (los del Salón de la Fama).
+    // undefined: el bot todavía no los manda; null: no se pudieron leer.
+    const PUESTOS = { gold: ['1', '1er puesto'], silver: ['2', '2º puesto'], bronze: ['3', '3er puesto'] };
+    function desafiosCard(lista) {
+        if (lista === undefined) return '';
+        const podios = (lista || []).filter(d => d.puesto).length;
+        const body = !lista ? noDisponible()
+            : !lista.length ? `<p class="cuenta-muted">Todavía no apareces en ningún desafío. ¡Apúntate al próximo!</p>
+                <a class="cuenta-mapas-ver" href="eventos.html">Ver eventos</a>`
+            : `
+                <div class="cuenta-desafios-lista">
+                    ${lista.map(d => {
+                        const [medalla, texto] = PUESTOS[d.puesto] || ['<svg aria-hidden="true"><use href="icons.svg#i-trophy"/></svg>', 'Participante'];
+                        return `
+                        <div class="place ${PUESTOS[d.puesto] ? d.puesto : ''}">
+                            <i class="medal">${medalla}</i>
+                            <div><b>${esc(d.titulo)}</b><small>${formatDate(d.fecha)}</small></div>
+                            <span>${texto}${d.premio ? `<br>${esc(d.premio)}` : ''}</span>
+                        </div>`;
+                    }).join('')}
+                </div>
+                <a class="cuenta-mapas-ver" href="hall-of-fame.html">Ver el Salón de la Fama</a>`;
+        const resumen = lista?.length
+            ? `${lista.length} ${lista.length === 1 ? 'desafío' : 'desafíos'}${podios ? ` · ${podios} ${podios === 1 ? 'podio' : 'podios'}` : ''}` : '';
+        return `
+            <div class="box cuenta-desafios">
+                <div class="cuenta-mapas-head"><h2>🏆 Desafíos</h2><span class="cuenta-mapas-total">${resumen}</span></div>
+                ${body}
+            </div>
+        `;
+    }
+
     // Live player counts per map (counts only, from the bot), with the map
     // the player is on highlighted. Filled in after the page is drawn.
     function mapasCard() {
@@ -183,6 +215,7 @@
             ${mapasCard()}
             </div>
             ${loteriaCard(data.loteria)}
+            ${desafiosCard(data.desafios)}
         `;
         cargarMapas(null);
     }
@@ -310,6 +343,7 @@
                     <code class="cuenta-eos-id">${esc(ark.eos)}</code>
                     <button class="btn" data-action="copy" data-eos="${esc(ark.eos)}">Copiar</button>
                 </div>
+                ${desafiosCard(data.desafios)}
             </div>
         `;
         cargarMapas(data.online);
