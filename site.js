@@ -13,7 +13,7 @@
     const anonuevo = (mes === 11 && dia >= 26) || (mes === 0 && dia <= 6) || /[?&]anonuevo\b/.test(location.search);
     if (anonuevo || mes === 11) {
         const s = document.createElement('script');
-        s.src = anonuevo ? 'anonuevo.js?v=1' : 'navidad.js?v=2';
+        s.src = anonuevo ? 'anonuevo.js?v=2' : 'navidad.js?v=2';
         document.head.appendChild(s);
     }
 

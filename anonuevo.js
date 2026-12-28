@@ -1,6 +1,6 @@
 // New Year decorations, loaded by site.js on every page from 26 December to 6 January:
-// gold lights, confetti, champagne glasses beside the page title and, on the home page, a
-// countdown to midnight in Spain. At midnight every open page counts down the last ten
+// gold lights, party pennants and streamers, confetti, fireworks behind the page, champagne
+// glasses beside the page title and, on the home page, a countdown to midnight in Spain. At midnight every open page counts down the last ten
 // seconds and shows «¡Feliz Año Nuevo!» with fireworks; whoever comes later, up to 6
 // January, sees them once.
 // To try it on any day: add ?anonuevo=20 to the address (midnight in 20 seconds).
@@ -16,7 +16,7 @@
 
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'anonuevo.css?v=1';
+    css.href = 'anonuevo.css?v=2';
     document.head.appendChild(css);
     document.documentElement.classList.add('anonuevo');
 
@@ -50,16 +50,70 @@
         document.body.appendChild(capa);
     }
 
+    // ---------- pennants on a string and curly streamers, hanging from the top bar ----------
+    function guirnalda(header) {
+        const el = document.createElement('div');
+        el.className = 'an-guirnalda';
+        el.setAttribute('aria-hidden', 'true');
+        header.after(el);
+        const TELAS = ['#ffd98a', '#00c978', '#e4f3ec', '#d79b3c', '#0f7a55'];
+        let hecho = 0;
+        const colgar = () => {
+            const w = el.clientWidth;
+            if (w === hecho) return;
+            hecho = w;
+            const movil = w < 700, tramos = Math.max(2, Math.round(w / (movil ? 130 : 270))), largo = w / tramos;
+            const caida = movil ? 12 : 26, porTramo = movil ? 6 : 9, a = movil ? 6 : 9, alto = movil ? 13 : 21;
+            let cuerda = 'M0 0', banderas = '', n = 0;
+            for (let t = 0; t < tramos; t++) {
+                const x0 = t * largo;
+                cuerda += ` Q${(x0 + largo / 2).toFixed(1)} ${caida * 2} ${(x0 + largo).toFixed(1)} 0`;
+                for (let i = 0; i < porTramo; i++, n++) {
+                    const u = (i + 0.5) / porTramo, x = x0 + u * largo, y = 4 * caida * u * (1 - u);
+                    const giro = Math.atan2(4 * caida * (1 - 2 * u), largo) * 180 / Math.PI;
+                    banderas += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${giro.toFixed(1)})"><path class="tela" style="animation-delay:-${(n * 0.43 % 3).toFixed(2)}s" d="M-${a} 0H${a}L0 ${alto}z" fill="${TELAS[n % TELAS.length]}"/></g>`;
+                }
+            }
+            el.innerHTML = `<svg width="${w}" height="${caida + alto + 8}">${banderas}<path d="${cuerda}" fill="none" stroke="#f3e3b5" stroke-width="1.6"/></svg>` +
+                (w > 1100 ? [[8, 330, 0], [40, 190, 1]].map(([x, l, c]) => serpentina('left', x, l, TELAS[c]) + serpentina('right', x, l * 0.85, TELAS[(c + 1) % 4])).join('') : '');
+        };
+        colgar();
+        window.addEventListener('resize', colgar);
+    }
+
+    // A ribbon that coils down: its front turns are bright and the ones behind are darker.
+    function serpentina(lado, x, largo, color) {
+        const vuelta = 26, r = 11, cinta = 9;
+        let detras = '', delante = '';
+        for (let y = 0, i = 0; y < largo; y += vuelta / 2, i++) {
+            const [de, a] = i % 2 ? [r, -r] : [-r, r], cx = 14;
+            const d = `M${cx + de} ${y}C${cx + de} ${y + 8} ${cx + a} ${y + vuelta / 2 - 8} ${cx + a} ${y + vuelta / 2}v${cinta}C${cx + a} ${y + vuelta / 2 + cinta - 8} ${cx + de} ${y + cinta + 8} ${cx + de} ${y + cinta}z`;
+            if (i % 2) detras += d; else delante += d;
+        }
+        return `<svg class="an-serpentina" style="${lado}:${x}px;animation-delay:-${(x % 7) / 2}s" width="28" height="${largo + 30}">` +
+            `<path d="${detras}" fill="${color}"/><path d="${detras}" fill="#000" fill-opacity=".45"/><path d="${delante}" fill="${color}"/></svg>`;
+    }
+
+    // A few quiet fireworks between the background picture and the page.
+    function fuegosDeFondo() {
+        const lienzo = document.createElement('canvas');
+        lienzo.className = 'an-fondo';
+        lienzo.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(lienzo);
+        fuegos(lienzo, { espera: () => 700 + Math.random() * 1500, chispas: 1.25, tam: 4.5, enPausa: () => !!fiesta });
+    }
+
     // ---------- fireworks: rockets that burst into sparks; returns the way to stop them ----------
-    function fuegos(lienzo) {
+    // espera: ms until the next rocket; chispas: sparks per burst (1 = all); tam: their size; enPausa: launch none for now
+    function fuegos(lienzo, { espera = () => 180 + Math.random() * 450, chispas: cuantas = 1, tam = 3, enPausa = () => false } = {}) {
         const c = lienzo.getContext('2d');
-        let ancho, alto, cohetes = [], chispas = [], siguiente = 0, antes = performance.now(), id;
+        let ancho, alto, cohetes = [], chispas = [], siguiente = 0, antes = performance.now(), id, reposo, ultima = 0;
         const medir = () => { ancho = lienzo.width = innerWidth; alto = lienzo.height = innerHeight; };
         medir();
         window.addEventListener('resize', medir);
         const estallar = (x, y) => {
             const color = COLORES[Math.floor(Math.random() * COLORES.length)];
-            const n = ancho < 700 ? 45 : 80, fuerza = 130 + Math.random() * 170, anillo = Math.random() < 0.3;
+            const n = Math.round((ancho < 700 ? 45 : 80) * cuantas), fuerza = 130 + Math.random() * 170, anillo = Math.random() < 0.3;
             for (let i = 0; i < n && chispas.length < 900; i++) {
                 const a = i / n * Math.PI * 2, v = fuerza * (anillo ? 1 : Math.sqrt(Math.random()));
                 chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, gasto: 0.45 + Math.random() * 0.35, color: Math.random() < 0.15 ? '#ffffff' : color });
@@ -74,10 +128,10 @@
             c.fillStyle = `rgba(0,0,0,${Math.min(1, dt * 9)})`;
             c.fillRect(0, 0, ancho, alto);
             c.globalCompositeOperation = 'lighter';
-            if (ahora > siguiente) {
+            if (ahora > siguiente && !enPausa()) {
                 const meta = alto * (0.12 + Math.random() * 0.38);
                 cohetes.push({ x: ancho * (0.08 + Math.random() * 0.84), y: alto, meta, v: (alto - meta) / 0.9 });
-                siguiente = ahora + 180 + Math.random() * 450;
+                siguiente = ahora + espera();
             }
             cohetes = cohetes.filter(k => {
                 k.y -= k.v * dt;
@@ -97,13 +151,19 @@
                 if (p.vida <= 0) return false;
                 c.globalAlpha = p.vida;
                 c.fillStyle = p.color;
-                c.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+                c.fillRect(p.x - tam / 2, p.y - tam / 2, tam, tam);
                 return true;
             });
-            id = requestAnimationFrame(paso);
+            // nothing in the air (and the trails gone): rest until the next rocket
+            if (cohetes.length || chispas.length) ultima = ahora;
+            if (ahora - ultima > 1200) {
+                c.globalCompositeOperation = 'source-over';
+                c.clearRect(0, 0, ancho, alto);
+                reposo = setTimeout(() => { antes = performance.now(); id = requestAnimationFrame(paso); }, Math.max(300, siguiente - ahora));
+            } else id = requestAnimationFrame(paso);
         };
         id = requestAnimationFrame(paso);
-        return () => { cancelAnimationFrame(id); window.removeEventListener('resize', medir); };
+        return () => { cancelAnimationFrame(id); clearTimeout(reposo); window.removeEventListener('resize', medir); };
     }
 
     // ---------- the full-screen party ----------
@@ -194,7 +254,10 @@
 
     function decorar() {
         const header = document.querySelector('header');
-        if (header) luces(header, 42);
+        if (header) {
+            luces(header, 42);
+            guirnalda(header);
+        }
         const discord = document.querySelector('.discord-float');
         if (discord) luces(discord, 30);
         const h1 = document.querySelector('.page-head h1');
@@ -203,7 +266,10 @@
             h1.insertAdjacentHTML('beforeend', copas('der'));
         }
         document.querySelector('.hero .tag')?.insertAdjacentHTML('afterend', `<span class="an-tag">${copas('izq')}<span>Felices fiestas</span></span>`);
-        if (!quieto) confeti();
+        if (!quieto) {
+            confeti();
+            fuegosDeFondo();
+        }
         cuentaAtras();
     }
 

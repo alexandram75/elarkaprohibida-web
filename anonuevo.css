@@ -13,6 +13,18 @@
 .an-tag { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 7px 14px; border: 1px solid rgba(255, 217, 138, 0.55); background: rgba(48, 34, 6, 0.65); font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
 .an-tag .an-copas { height: 1.4em; margin: 0; }
 
+/* pennants and streamers under the top bar (they scroll away with the page) */
+.an-guirnalda { position: relative; z-index: 3; height: 0; pointer-events: none; }
+.an-guirnalda svg { position: absolute; top: 0; left: 0; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); }
+.an-guirnalda .tela { transform-origin: 0 0; animation: an-ondea 3s ease-in-out infinite; }
+@keyframes an-ondea { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scaleY(0.94); } }
+.an-guirnalda svg.an-serpentina { left: auto; transform-origin: 50% 0; animation: an-mece 5s ease-in-out infinite; }
+@keyframes an-mece { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* fireworks behind the page (the home page's dark layer lets them through) */
+.anonuevo .hero-art { opacity: 0.55; }
+.an-fondo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
 /* confetti */
 .an-confeti { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
 .an-confeti i { position: absolute; top: -14px; width: var(--t); height: calc(var(--t) * 0.55); background: var(--c); opacity: 0.75; animation: an-caer var(--d) linear var(--r) infinite; }
@@ -53,5 +65,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .an-confeti { display: none; }
-    .an-luces i, .an-fiesta, .an-numero { animation: none; }
+    .an-luces i, .an-fiesta, .an-numero, .an-guirnalda .tela, .an-guirnalda svg.an-serpentina { animation: none; }
 }
