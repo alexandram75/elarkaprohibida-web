@@ -11,6 +11,7 @@
         obelisk: '<path d="M12 2l3.500 5-1.500 11h-4L8.500 7zM6 21h12"/>',
         boss: '<path d="M12 3c-5 0-8 3.300-8 7.500 0 2.700 1.300 4.500 3 5.500v4h10v-4c1.700-1 3-2.800 3-5.500C20 6.300 17 3 12 3zM9 11v.500M15 11v.500M10.500 20v-3M13.500 20v-3"/>',
         tower: '<path d="M6 3v4h12V3M10 3v4M14 3v4M8 7l-1 14h10L16 7M10.500 21v-5h3v5"/>',
+        crate: '<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',
         gem: '<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18"/>',
         cave: '<path d="M2 20L8 8l4-4 5 5 5 11zM9 20c0-4 1-6 3-6s3 2 3 6"/>',
         bed: '<path d="M3 5v14M3 16h18v3M21 16v-3c0-1.700-1.300-3-3-3H3M7 10V8h4v2"/>',
@@ -236,7 +237,7 @@
             .map(r => ({ ...r, recurso: true, total: r.puntos.length, on: guardadas[r.id] ?? false, capa: capaRecurso(r) }));
         grupos = [...puntos, ...rec];
         seccion('Lugares', puntos);
-        seccion('Recursos y nidos', rec);
+        seccion('Cajas, recursos y nidos', rec);
 
         const c = comoCoords(params?.get('c') || '');
         if (params?.get('p') && irPunto(params.get('p')) || c && (irCoords(c[0], c[1]), true)) {

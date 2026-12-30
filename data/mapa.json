@@ -469,7 +469,7 @@
             "nombre": "Valguero",
             "imagen": "images/mapas/valguero-aereo.webp",
             "recursos": "data/mapa-valguero-recursos.json",
-            "nota": "Faltan las cuevas y parte de los recursos: solo hay datos de ARK: Survival Evolved y no coinciden con este mapa.",
+            "nota": "Faltan las cuevas y parte de los materiales: solo hay datos de ARK: Survival Evolved y no coinciden con este mapa.",
             "puntos": [
                 {"id": "obelisco-rojo", "cat": "obeliscos", "nombre": "Obelisco rojo", "lat": 76.2, "lon": 17.2, "desc": "Desde aquí puedes transferirte a otros mapas.", "color": "#ff5a6e", "enlace": "jefes.html#valguero", "enlaceTexto": "Jefes del mapa"},
                 {"id": "obelisco-azul", "cat": "obeliscos", "nombre": "Obelisco azul", "lat": 9.4, "lon": 17.3, "desc": "Desde aquí puedes transferirte a otros mapas.", "color": "#5ab4ff", "enlace": "jefes.html#valguero", "enlaceTexto": "Jefes del mapa"},
@@ -513,7 +513,7 @@
             "nombre": "The Center",
             "imagen": "images/mapas/the-center-aereo.webp",
             "recursos": "data/mapa-the-center-recursos.json",
-            "nota": "Faltan las cuevas y los recursos: solo hay datos de ARK: Survival Evolved y no coinciden con este mapa.",
+            "nota": "Faltan las cuevas y los materiales: solo hay datos de ARK: Survival Evolved y no coinciden con este mapa.",
             "puntos": [
                 {"id": "obelisco-rojo", "cat": "obeliscos", "nombre": "Obelisco rojo", "lat": 12.2, "lon": 54.1, "desc": "Desde aquí puedes transferirte a otros mapas.", "color": "#ff5a6e", "enlace": "jefes.html#the-center", "enlaceTexto": "Jefes del mapa"},
                 {"id": "obelisco-azul", "cat": "obeliscos", "nombre": "Obelisco azul", "lat": 51.3, "lon": 74.7, "desc": "Desde aquí puedes transferirte a otros mapas.", "color": "#5ab4ff", "enlace": "jefes.html#the-center", "enlaceTexto": "Jefes del mapa"},
