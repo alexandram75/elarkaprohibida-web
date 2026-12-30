@@ -5,10 +5,12 @@
     // data/mapa.json: categories + the points of each map (staff add theirs with "cat": "comunidad").
     // data/mapa-<id>-recursos.json: resources, only [lat, lon] pairs, drawn as dots.
     // Image and game coordinates match 1:1: lat 0-100 downwards, lon 0-100 to the right.
+    // Some maps (Extinction, Astraeos) have places a little outside 0-100, beyond the picture.
     const ICONOS = {
         star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/>',
         obelisk: '<path d="M12 2l3.500 5-1.500 11h-4L8.500 7zM6 21h12"/>',
         boss: '<path d="M12 3c-5 0-8 3.300-8 7.500 0 2.700 1.300 4.500 3 5.500v4h10v-4c1.700-1 3-2.800 3-5.500C20 6.300 17 3 12 3zM9 11v.500M15 11v.500M10.500 20v-3M13.500 20v-3"/>',
+        tower: '<path d="M6 3v4h12V3M10 3v4M14 3v4M8 7l-1 14h10L16 7M10.500 21v-5h3v5"/>',
         gem: '<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18"/>',
         cave: '<path d="M2 20L8 8l4-4 5 5 5 11zM9 20c0-4 1-6 3-6s3 2 3 6"/>',
         bed: '<path d="M3 5v14M3 16h18v3M21 16v-3c0-1.700-1.300-3-3-3H3M7 10V8h4v2"/>',
@@ -55,6 +57,7 @@
         div.innerHTML = `<span class="tipo">${esc(tipo)}</span><h3>${esc(p.nombre)}</h3>
             <span class="pos">Lat ${num(p.lat)} · Lon ${num(p.lon)}</span>
             ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+            ${Math.min(p.lat, p.lon) < 0 || Math.max(p.lat, p.lon) > 100 ? '<p>Queda fuera de la imagen del mapa.</p>' : ''}
             <div class="acc"><button type="button">Copiar enlace</button>${p.enlace ? `<a href="${esc(p.enlace)}">${esc(p.enlaceTexto || 'Ver más')}</a>` : ''}</div>`;
         const boton = div.querySelector('button');
         const url = enlace(p);
@@ -104,10 +107,10 @@
 
     function capaRecurso(r) {
         const capa = L.layerGroup();
-        r.puntos.forEach(([lat, lon]) => {
-            const p = { nombre: r.nombre, lat, lon };
+        r.puntos.forEach(([lat, lon, texto]) => {
+            const p = { nombre: texto || r.nombre, lat, lon };
             L.circleMarker(pos(lat, lon), { renderer: lienzo, radius: 5, weight: 1.5, color: '#04110c', fillColor: r.color, fillOpacity: 0.95 })
-                .bindPopup(() => ficha('Recurso', r.color, p), { maxWidth: 270 })
+                .bindPopup(() => ficha(texto ? r.nombre : 'Recurso', r.color, p), { maxWidth: 270 })
                 .addTo(capa);
         });
         return capa;
@@ -152,12 +155,13 @@
         mapa.setView(pos(lat, lon), Math.max(mapa.getZoom(), 4.5), { animate: false });
         marca.openPopup();
     }
+    const dentro = n => n >= -20 && n <= 120;
     // "45.2 60.1", "45,2 / 60,1" or "45.2, 60.1"
     function comoCoords(t) {
-        const m = String(t).trim().match(/^(\d{1,3}(?:[.,]\d+)?)(?:\s*[\/;]\s*|\s*,\s+|\s+|,)(\d{1,3}(?:[.,]\d+)?)$/);
+        const m = String(t).trim().match(/^(-?\d{1,3}(?:[.,]\d+)?)(?:\s*[\/;]\s*|\s*,\s+|\s+|,)(-?\d{1,3}(?:[.,]\d+)?)$/);
         if (!m) return null;
         const [lat, lon] = [m[1], m[2]].map(n => parseFloat(n.replace(',', '.')));
-        return lat <= 100 && lon <= 100 ? [lat, lon] : null;
+        return dentro(lat) && dentro(lon) ? [lat, lon] : null;
     }
 
     // ---------- search ----------
@@ -204,7 +208,7 @@
     const tactil = matchMedia('(hover: none)').matches;
     const verCoords = ll => {
         const lat = -ll.lat, lon = ll.lng;
-        coords.hidden = lat < 0 || lat > 100 || lon < 0 || lon > 100;
+        coords.hidden = !dentro(lat) || !dentro(lon);
         coords.textContent = `${tactil ? 'Centro: ' : ''}Lat ${num(lat)} · Lon ${num(lon)}`;
     };
     if (tactil) mapa.on('move', () => verCoords(mapa.getCenter())); else mapa.on('mousemove', e => verCoords(e.latlng));
@@ -221,6 +225,7 @@
         actual = m; marcadores = {}; marca = elegido = null; capas.textContent = '';
         document.title = `Mapa de ${m.nombre} - ARKA PROHIBIDA`;
         $('mapaNombre').textContent = m.nombre;
+        $('mapaNota').textContent = m.nota || '';
         imagen = L.imageOverlay(m.imagen, limites, { alt: 'Mapa de ' + m.nombre }).addTo(mapa);
         mapa.setView(limites.getCenter(), encajar(), { animate: false });
 
@@ -248,7 +253,11 @@
         selector.hidden = d.mapas.length < 2;
         const inicial = d.mapas.find(m => m.id === params.get('m')) || d.mapas[0];
         selector.value = inicial.id;
-        selector.addEventListener('change', () => cargar(d.mapas.find(m => m.id === selector.value)));
+        selector.addEventListener('change', () => {
+            history.replaceState(null, '', '?m=' + selector.value);
+            buscar.value = '';
+            cargar(d.mapas.find(m => m.id === selector.value));
+        });
         return cargar(inicial, params);
     }).catch(e => { console.error(e); capas.innerHTML = '<p>No se ha podido cargar el mapa. Recarga la página.</p>'; });
 })();

@@ -26,7 +26,7 @@
 .mapa-capa.on .ico { opacity: 1; }
 .mapa-capa.on .num { color: var(--c); }
 .mapa-lienzo { position: relative; min-width: 0; min-height: 0; }
-#mapa { position: absolute; inset: 0; background: #0b5873; font-family: "Exo 2", sans-serif; }
+#mapa { position: absolute; inset: 0; background: #071510; font-family: "Exo 2", sans-serif; }
 #mapa.leaflet-container a { color: var(--green); }
 .mapa-coords { position: absolute; z-index: 500; left: 12px; bottom: 12px; padding: 7px 12px; font: 500 13px var(--mono); color: var(--green); background: rgba(3, 11, 8, 0.88); border: 1px solid var(--line); pointer-events: none; }
 .mapa-abrir { display: none; }
