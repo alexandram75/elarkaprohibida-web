@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa interactivo - ARKA PROHIBIDA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="tek.css?v=6">
+    <link rel="stylesheet" href="mapa.css?v=1">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.webp" alt="" width="48" height="48"><span><b>EL ARKA PROHIBIDA</b><small>ARK: SURVIVAL ASCENDED · PVE</small></span></a>
+    <nav class="menu" aria-label="Menú principal">
+        <div class="item"><a href="index.html">Inicio</a></div>
+        <div class="item on">
+            <button type="button" aria-expanded="false">Servidor <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="unirse.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-enter"/></svg><span><b>Cómo unirse</b><small>Empieza a jugar paso a paso</small></span></a>
+                <a href="normas.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-scroll"/></svg><span><b>Normas</b><small>Reglas del servidor</small></span></a>
+                <a href="guia.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-book"/></svg><span><b>Guía de tameo</b><small>Cómo tamear cada dino</small></span></a>
+                <a href="engramas.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-hammer"/></svg><span><b>Engramas</b><small>Crafteo y materiales</small></span></a>
+                <a href="jefes.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-boss"/></svg><span><b>Jefes</b><small>Jefes y engramas Tek</small></span></a>
+                <a href="mapa.html" aria-current="page"><svg class="" aria-hidden="true"><use href="icons.svg#i-map"/></svg><span><b>Mapa interactivo</b><small>Cuevas, artefactos y recursos</small></span></a>
+            </div>
+        </div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Catálogo <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="dinos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-dino"/></svg><span><b>Catálogo de dinos</b><small>Dinos con tus puntos</small></span></a>
+                <a href="exclusivos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-star"/></svg><span><b>Dinos exclusivos</b><small>Únicos para un jugador</small></span></a>
+            </div>
+        </div>
+        <div class="item"><a href="donaciones.html">Donaciones</a></div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Comunidad <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="staff.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-team"/></svg><span><b>Conoce al staff</b><small>Quién está detrás</small></span></a>
+                <a href="eventos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-calendar"/></svg><span><b>Eventos</b><small>Próximos eventos y sorteos</small></span></a>
+                <a href="hall-of-fame.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-trophy"/></svg><span><b>Salón de la Fama</b><small>Eventos y ganadores</small></span></a>
+                <a href="galeria.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-image"/></svg><span><b>Galería</b><small>Capturas de la comunidad</small></span></a>
+                <a href="loteria.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-ticket"/></svg><span><b>Lotería</b><small>Resultados de los sorteos</small></span></a>
+                <a href="discord.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-discord"/></svg><span><b>Discord</b><small>Únete a la comunidad</small></span></a>
+            </div>
+        </div>
+        <div class="item solo-movil"><a href="cuenta.html">Mi cuenta</a></div>
+    </nav>
+    <div class="actions">
+        <a class="btn btn-ghost btn-sm" href="cuenta.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-user"/></svg> Mi cuenta</a>
+        <a class="btn btn-sm" data-discord-href target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="icons.svg#i-discord"/></svg> Discord</a>
+        <button type="button" class="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="" aria-hidden="true"><use href="icons.svg#i-burger"/></svg></button>
+    </div>
+</header>
+
+<section class="page-head mapa-cabecera">
+    <span class="mono crumbs">Servidor / <b>Mapa</b></span>
+    <h1>Mapa interactivo: <span class="gold" id="mapaNombre">Ragnarok</span></h1>
+    <p>Busca un artefacto, una cueva o unas coordenadas, y elige en la lista qué quieres ver.</p>
+</section>
+
+<div class="mapa-marco">
+    <div class="mapa-panel" id="mapaPanel">
+        <div class="mapa-buscar">
+            <select id="mapaSelector" aria-label="Mapa" hidden></select>
+            <input type="search" id="mapaBuscar" placeholder="Buscar o ir a 45.2 60.1" aria-label="Buscar en el mapa" autocomplete="off">
+            <button type="button" class="mapa-abrir" id="mapaAbrir" aria-expanded="false" aria-controls="mapaCapas">Capas</button>
+            <div class="mapa-resultados" id="mapaResultados" hidden></div>
+        </div>
+        <div class="mapa-capas" id="mapaCapas"></div>
+    </div>
+    <div class="mapa-lienzo">
+        <div id="mapa"></div>
+        <div class="mapa-coords" id="mapaCoords" hidden></div>
+    </div>
+</div>
+<p class="mapa-fuente">Coordenadas de la <a href="https://ark.wiki.gg/wiki/Ragnarok" target="_blank" rel="noopener">ARK Official Community Wiki</a> (CC BY-NC-SA 4.0). Las cuevas y parte de los recursos vienen de ARK: Survival Evolved y pueden variar un poco. ¿Ves algo mal? Avísanos en <a href="discord.html">Discord</a>.</p>
+
+
+<script src="site.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="mapa.js?v=1"></script>
+
+<footer class="site-footer">
+    <p>© <span data-year>2026</span> El Arka Prohibida. Todos los derechos reservados.</p>
+    <p class="site-footer-legal">Comunidad de fans no oficial. ARK: Survival Ascended y ARK: Survival Evolved son marcas de Studio Wildcard. No estamos afiliados ni respaldados por Studio Wildcard. Las imágenes y nombres del juego pertenecen a sus respectivos dueños.</p>
+    <p class="site-footer-links"><a href="unirse.html">Cómo unirse</a> · <a href="normas.html">Normas</a> · <a href="discord.html">Discord</a> · <a href="donaciones.html">Donaciones</a></p>
+</footer>
+</body>
+
+</html>
